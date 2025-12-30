@@ -1,0 +1,618 @@
+\pagebreak
+\chapter{PELAKSANAAN KERJA PRAKTIK}
+
+\section{Pelaksanaan Kerja Praktik}
+\subsection{Lokasi Penempatan dan Durasi Kerja Praktik}
+Kerja Praktik dilaksanakan di PT. Pelayaran Nasional Indonesia (Persero) yang beralamat di Jl. Gajah Mada No. 14, Jakarta Pusat, DKI Jakarta. Penempatan dilakukan di divisi Operasi Angkutan Penumpang, yaitu unit kerja yang bertanggung jawab atas perencanaan dan pengelolaan jadwal kapal penumpang milik PT. PELNI.
+
+Kegiatan kerja praktik berlangsung selama dua bulan, terhitung dari tanggal 30 Juni 2025 hingga 15 Agustus 2025. Selama periode tersebut, penulis bekerja secara langsung atau \textit{onsite} di lingkungan kerja kantor pusat PT. PELNI.
+
+\subsection{Peran dan Tanggung Jawab di Divisi Operasi}
+Selama pelaksanaan kerja praktik, penulis ditempatkan sebagai mahasiswa magang pada divisi operasi dengan tanggung jawab awal sebagai \textit{data entry}. Tanggung jawab penulis berkembang secara bertahap seiring dengan meningkatnya pemahaman terhadap proses bisnis serta identifikasi peluang pengembangan sistem di lingkungan kerja. Secara umum, peran penulis terbagi ke dalam dua fase utama sebagai berikut:
+
+\subsubsection*{Fase I - Observasi dan Dukungan Operasional}
+Pada tahap awal penugasan, penulis berperan sebagai mahasiswa magang yang bertugas untuk membantu pendataan di divisi Operasi Angkutan Penumpang. Aktivitas utama difokuskan pada proses pengumpulan dan pengolahan data kapal yang meliputi:
+\begin{itemize}
+    \item Membantu staf dan operator divisi dalam merekap data trayek kapal dan data \textit{voyage} (perjalanan kapal) dari tahun 2008 hingga 2025.
+    \item Melakukan verifikasi dan pembaruan data jadwal kapal berdasarkan arsip spreadsheet internal.
+    \item Mengamati secara langsung proses penyusunan jadwal kapal penumpang, termasuk mekanisme rotasi kapal antartrayek.
+\end{itemize}
+Fase ini memberikan pemahaman secara konseptual mengenai sistem perencanaan jadwal kapal serta siklus kerja di Divisi Operasi, termasuk kendala yang dihadapi staf dalam melakukan perencanaan jadwal yang spesifiknya adalah proses identifikasi waktu sandar antar kapal. Dari pengamatan tersebut, penulis menemukan bahwa proses identifikasi jadwal tumpang tindih antar kapal masih dilakukan secara manual, sehingga berpotensi menimbulkan kesalahan dan membutuhkan waktu yang signifikan untuk dilakukan verifikasi.
+
+\subsubsection*{Fase II - Inisiatif Pengembangan simPLAN}
+Berdasarkan temuan pada fase sebelumnya terkait permasalahan yang dihadapi staf dan operator operasional, penulis secara mandiri menginisiasi pengembangan web simPLAN: \textit{Ship Scheduling and Planning Assistant} dengan deteksi konflik waktu sandar kapal sebagai fitur utama. Hal ini diharapkan dapat membantu mengidentifikasi konflik secara cepat dan tepat sehingga proses perencanaan jadwal dapat lebih efektif.
+
+Pada tahap ini, tanggung jawab penulis mengalami pengembangan menjadi \textit{fullstack website developer} dengan deskripsi teknis antara lain:
+\begin{itemize}
+    \item Menganalisis kebutuhan pengguna berdasarkan hasil observasi dan diskusi dengan staf perencana jadwal.
+    \item Menyesuaikan arsitektur sistem dan merancang fitur berdasarkan observasi kebutuhan fungsional dan non-fungsional.
+    \item Mengembangkan algoritma deteksi konflik pada waktu sandar kapal menggunakan pendekatan interval waktu tumpang tindih.
+    \item Menghasilkan visualisasi jadwal kapal dalam bentuk matriks waktu yang interaktif untuk memudahkan pemantauan.
+    \item Melakukan uji coba sistem bersama operator serta menyusun dokumentasi teknis sistem.
+\end{itemize}
+Fase kedua ini menandai pergeseran peran penulis dari pelaksana administratif menjadi pengembang sistem yang berkontribusi langsung pada inovasi proses digitalisasi di Divisi Operasi PT. PELNI (Persero).
+
+\subsection{Tujuan Kegiatan Harian dan Capaian Fase}
+Kegiatan harian diarahkan untuk mendukung pencapaian target fase proyek yang telah disusun sejak awal pelaksanaan kerja praktik. Setiap hari dimulai dengan agenda pembaruan progres melalui laporan singkat ke pembimbing lapangan, supervisor, dan juga manager divisi. Adapun pembagian tujuan berdasarkan fase kegiatan adalah sebagai berikut:
+\begin{enumerate}
+    \item \textbf{Pengenalan Perusahaan dan Pengumpulan Data}: memahami struktur organisasi, proses bisnis, serta metode penyusunan jadwal kapal.
+    \item \textbf{Entry Data}: melakukan \textit{entry} dan perekapan data operasional pelayaran penumpang.
+    \item \textbf{Analisis Kebutuhan Pengguna}: mengidentifikasi kendala yang dihadapi pengguna dalam proses manual dan menyusun rancangan kebutuhan sistem.
+    \item \textbf{Pengembangan Proyek}: merancang antarmuka pengguna, membangun basis data, dan mengimplementasikan modul deteksi konflik serta visualisasi jadwal.
+    \item \textbf{Evaluasi dan Dokumentasi}: melakukan uji coba fungsional sistem dan menyusun laporan akhir hasil kerja praktik.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Jadwal Kegiatan}
+\label{TabelJadwalKegiatan}
+\renewcommand{\arraystretch}{1.3} % spasi antarbaris
+\setlength{\tabcolsep}{4pt} % jarak antar kolom
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|C{0.6cm}|L{6cm}|*{8}{C{1cm}|}} % 8 kolom (2 bulan × 4 minggu)
+\hline
+\rowcolor{gray!15}
+\multicolumn{2}{|c|}{\textbf{}} & \multicolumn{8}{c|}{\textbf{BULAN}} \\
+\cline{3-10}
+\rowcolor{gray!15}
+\multicolumn{1}{|c|}{\textbf{No}} &
+\multicolumn{1}{c|}{\textbf{Nama Kegiatan}} &
+\multicolumn{4}{c|}{\textbf{1}} &
+\multicolumn{4}{c|}{\textbf{2}} \\
+\cline{3-10}
+\rowcolor{gray!15}
+& & M1 & M2 & M3 & M4 & M1 & M2 & M3 & M4 \\
+\hline
+
+1 & Pengenalan Perusahaan & 
+\cellcolor{black!100} & & & & & & & \\
+\hline
+
+2 & Entry Data & 
+\cellcolor{black!100} & \cellcolor{black!100} & \cellcolor{black!100} & \cellcolor{black!100} & & & & \\
+\hline
+
+3 & Pengumpulan Data & 
+ & & \cellcolor{black!100} & \cellcolor{black!100} & \cellcolor{black!100} & \cellcolor{black!100} & \cellcolor{black!100} & \cellcolor{black!100} \\
+\hline
+
+4 & Analisis Kebutuhan Pengguna  & 
+ & & & \cellcolor{black!100} & \cellcolor{black!100} & \cellcolor{black!100} & \cellcolor{black!100} & \cellcolor{black!100} \\
+\hline
+
+5 & Pengembangan Proyek & 
+ & & & & & \cellcolor{black!100} & \cellcolor{black!100} & \cellcolor{black!100} \\
+\hline
+
+6 & Penyusunan Laporan Perusahaan & 
+ & & & & & & \cellcolor{black!100} & \cellcolor{black!100} \\
+\hline
+
+\end{tabular}%
+}
+\end{table}
+
+\section{Metodologi Penyelesaian Tugas Khusus}
+
+\subsection{Pengumpulan dan Analisis Data}
+Pengumpulan data dilakukan pada tahap awal kerja praktik melalui observasi langsung terhadap aktivitas Divisi Operasi Angkutan Penumpang PT. PELNI (Persero) serta dokumentasi internal berupa berkas spreadsheet yang berisi data rencana jadwal kapal penumpang. Data tersebut merupakan representasi dari rencana perjalanan setiap kapal pada periode tertentu yang digunakan oleh staf untuk menyusun trayek kapal.
+
+\subsubsection*{Struktur Data Jadwal Kapal}
+
+Data yang diterima memiliki format tabular dengan kolom yang merepresentasikan atribut penting dari setiap titik pelabuhan yang dikunjungi oleh kapal dalam satu siklus perjalanan. Berikut adalah struktur tabel yang digunakan dalam merepresentasikan data rencana jadwal kapal:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{foto/emplooi.png}
+    \caption{Struktur Tabel Rencana Jadwal Kapal}
+    \label{fig:emplooi}
+\end{figure}
+
+Pada \ref{fig:emplooi}, ditunjukkan bahwa setiap baris merepresentasikan satu segmen perjalanan kapal dari satu pelabuhan ke pelabuhan berikutnya. Informasi ETA (\textit{Estimated Time of Arrival}) dan ETD (\textit{Estimated Time of Departure}) digunakan untuk menentukan waktu sandar kapal di pelabuhan tersebut. Data ini menjadi komponen kunci dalam perancangan sistem karena digunakan sebagai dasar untuk mendeteksi potensi konflik jadwal sandar antar kapal.
+
+\subsubsection*{Proses Pengumpulan Data}
+
+Proses pengumpulan data dilakukan secara bertahap melalui beberapa tahap berikut:
+\begin{enumerate}
+    \item \textbf{Inventarisasi Berkas Pdf} \\
+    Penulis menerima sejumlah berkas pdf berisi data rencana jadwal kapal dan juga trayek dari 26 kapal penumpang yang dimiliki oleh PT. PELNI pada tahun 2025.
+\item \textbf{Prapemrosesan Data} \\
+    Pada tahap ini, berkas yang diperoleh dalam format PDF disusun ulang menjadi format tabular agar dapat diolah secara sistematis. Proses konversi dilakukan menggunakan kombinasi teknik \textit{Optical Character Recognition} (OCR) dan pemrograman Python untuk komputasi waktu.
+    \\[4pt]
+    Tool OCR yang digunakan adalah \textbf{Gemini OCR}, yang berfungsi mengekstraksi entitas penting seperti nama kapal, pelabuhan, serta waktu rencana (Excel) dan aktual (PDF). Selanjutnya, data waktu tersebut diproses menggunakan algoritma Python seperti yang ditunjukkan pada Listing \ref{lst:python_calc} untuk melakukan:
+    \begin{itemize}
+        \item \textbf{Parsing Waktu:} Mengonversi data string waktu menjadi objek \textit{datetime} agar dapat dilakukan operasi aritmatika.
+        \item \textbf{Perhitungan Jam Labuh:} Menghitung durasi sandar kapal dengan mencari selisih antara waktu keberangkatan (ETD) dan kedatangan (ETA), yang kemudian dibulatkan ke atas menjadi bilangan bulat dalam satuan jam.
+        \item \textbf{Kalkulasi Faktor X:} Menghitung variabel koreksi kumulatif yang juga merupakan faktor pasang surut air laut. Hal ini juga berfungsi untuk menyelaraskan \textit{timeline} pada data Excel agar sesuai dengan realisasi waktu pada dokumen PDF, memperhitungkan deviasi yang terjadi di pelabuhan sebelumnya.
+    \end{itemize}
+
+    \begin{lstlisting}[language=Python, caption={Perhitungan Selisih Jam Labuh dan Faktor X}, label={lst:python_calc}]
+import pandas as pd 
+from datetime import datetime, timedelta
+import math
+
+fmt = "%d-%m-%Y %H:%M"
+# Konversi string ke objek datetime
+eta_pdf_dt = [datetime.strptime(ts, fmt) for ts in eta_pdf]
+eta_excel_dt = [datetime.strptime(ts, fmt) for ts in eta_excel]
+
+# --- BAGIAN 1: Menghitung Jam Labuh ---
+jam_labuh_int = []
+
+for i in range(len(etd_pdf)):
+    eta_dt = datetime.strptime(eta_pdf[i], fmt)
+    etd_dt = datetime.strptime(etd_pdf[i], fmt)
+    
+    # Menghitung selisih durasi
+    selisih = etd_dt - eta_dt
+    
+    # Konversi ke jam (pembulatan ke atas)
+    total_jam = math.ceil(selisih.total_seconds() / 3600)
+    jam_labuh_int.append(total_jam)
+
+# Output Dataframe Jam Labuh
+df_labuh = pd.DataFrame({"Jam Labuh (jam)": jam_labuh_int})
+print(df_labuh.to_string(index=False))
+
+# --- BAGIAN 2: Menghitung Faktor X (Koreksi Waktu) ---
+adjusted_eta_excel = []
+faktor_x_list = []
+cumulative_offset = timedelta()
+
+for i in range(1, len(eta_pdf_dt)):
+    # Penyesuaian jadwal Excel dengan offset kumulatif
+    eta_baru_adjusted = eta_excel_dt[i] + cumulative_offset
+    
+    # Hitung selisih dengan aktual PDF (Faktor X)
+    faktor_x = int((eta_pdf_dt[i] - eta_baru_adjusted).total_seconds() // 3600)
+    
+    faktor_x_list.append(faktor_x)
+    cumulative_offset += timedelta(hours=faktor_x)
+    adjusted_eta_excel.append(eta_baru_adjusted)
+
+# Output Dataframe Faktor X
+df_faktor = pd.DataFrame({"Faktor_X": faktor_x_list})
+print(df_faktor.to_string(index=False))
+    \end{lstlisting}
+    
+    Hasil akhir dari tahap ini adalah dataset terstruktur yang memuat durasi jam labuh yang presisi dan nilai koreksi waktu (\textit{Faktor X}), yang siap digunakan untuk analisis efisiensi dalam sistem \textit{simPLAN}.
+    
+\item \textbf{Validasi Data dengan Staf Operasional} \\
+    Untuk memastikan akurasi, hasil perhitungan komputasi di atas divalidasi langsung bersama staf Divisi Operasi, terutama untuk memastikan nilai \textit{Faktor X} dan \textit{Jam Labuh} mencerminkan kondisi lapangan yang sebenarnya.
+\end{enumerate}
+
+\subsubsection*{Analisis Data Jadwal Kapal}
+
+Analisis data dilakukan untuk memahami pola dan keterkaitan antar atribut dalam proses penyusunan jadwal. Beberapa poin penting hasil analisis adalah sebagai berikut:
+\begin{itemize}
+    \item \textbf{Hubungan antara Jarak dan Jam Layar.} Nilai kolom ``Jarak'' dan ``Jam Layar'' menunjukkan korelasi langsung yang menjadi dasar estimasi waktu pelayaran antar pelabuhan.
+    \item \textbf{Faktor Pasang Surut.} Nilai ini menjadi variabel koreksi waktu (Faktor X) yang memengaruhi durasi perjalanan aktual, terutama pada pelabuhan dengan kondisi geografis tertentu.
+    \item \textbf{Interval ETA--ETD.} Selisih antara ETA dan ETD menggambarkan lama waktu sandar kapal di pelabuhan. Informasi ini digunakan untuk membangun algoritma deteksi konflik waktu sandar dalam sistem simPLAN.
+    \item \textbf{Polarisasi Hari dan Jam.} Pola rotasi hari dan jam keberangkatan menunjukkan siklus perencanaan kapal, yang dapat dijadikan acuan dalam membangun modul visualisasi timeline.
+\end{itemize}
+
+Berdasarkan pemahaman pola data di atas, logika penjadwalan dapat dinotasikan ke dalam model matematis yang menjadi inti algoritma sistem. Berikut adalah formulasi perhitungan waktu yang diterapkan:
+
+\begin{enumerate}
+    \item \textbf{Perhitungan Waktu Layar ($JL_i$)} \\
+    Durasi perjalanan antar pelabuhan dihitung berdasarkan jarak dan kecepatan kapal, ditambah dengan faktor koreksi (Faktor X).
+    \begin{equation}
+        JL_i = \left\lfloor \frac{J_i}{V} \right\rfloor + F_i
+    \end{equation}
+    
+    \item \textbf{Perhitungan Waktu Keberangkatan ($ETD_i$)} \\
+    Waktu keberangkatan ditentukan dari waktu kedatangan ditambah durasi kegiatan bongkar muat (labuh).
+    \begin{equation}
+        ETD_i = ETA_i + L_i
+    \end{equation}
+    
+    \item \textbf{Perhitungan Waktu Kedatangan Berikutnya ($ETA_{i+1}$)} \\
+    Waktu kedatangan di pelabuhan tujuan dihitung secara rekursif dari waktu keberangkatan pelabuhan asal ditambah durasi layar.
+    \begin{equation}
+        ETA_{i+1} = ETD_i + JL_i
+    \end{equation}
+\end{enumerate}
+
+\noindent \textbf{Keterangan Notasi:}
+\begin{itemize}
+    \itemsep0em 
+    \item $JL_i$: Waktu Layar (durasi perjalanan) dari pelabuhan $i$ ke $i+1$.
+    \item $J_i$: Jarak laut dari pelabuhan $i$ ke $i+1$.
+    \item $V$: Kecepatan rata-rata kapal (konstan).
+    \item $F_i$: Faktor Pasang Surut/Faktor X (variabel koreksi).
+    \item $ETD_i$: Waktu Keberangkatan (\textit{Estimated Time of Departure}) dari pelabuhan $i$.
+    \item $ETA_i$: Waktu Kedatangan (\textit{Estimated Time of Arrival}) di pelabuhan $i$.
+    \item $L_i$: Durasi Labuh/Sandar di pelabuhan $i$.
+\end{itemize}
+
+Dengan model data digital dan formulasi matematis ini, sistem simPLAN dirancang untuk mendukung perhitungan otomatis dan deteksi konflik jadwal yang presisi. Proses analisis ini menjadi fondasi bagi tahapan berikutnya, yaitu perancangan arsitektur aplikasi.
+
+\subsection{Analisis Kebutuhan Pengguna}
+Analisis kebutuhan pengguna dilakukan untuk memahami \textit{functional requirements} (FR) dan \textit{non-functional requirements} (NFR) dari web simPLAN selama proses pengembangan. Kebutuhan fungsional disini berfungsi untuk menjelaskan terkait apa yang dilakukan oleh sistem, spesifiknya adalah mendefinisikan \textit{key features} dari sistem yang dikembangkan. Sedangkan kebutuhan non-fungsional berfokus pada bagaimana suatu sistem beroperasi yang dimana mencakup aspek seperti performa, skalabilitas dan keamanan \cite{Shah2016}.
+
+ Sistem ini dirancang untuk membantu proses penyusunan, pengelolaan, dan monitoring rencana operasional kapal penumpang di lingkungan PT PELNI (Persero). Sebelum adanya sistem ini, proses penyusunan jadwal dan perencanaan kapal penumpang dilakukan secara manual menggunakan dokumen spreadsheet yang dikirim antar operator, yang dimana hal ini berpotensi menyebabkan redundansi data dan berisiko akan \textit{human error}. Untuk memperoleh pemahaman yang komprehensif mengenai kebutuhan sistem keseluruhan, akan dijelaskan perincian mengenai  kebutuhan fungsional, kebutuhan non-fungsional, dan identifikasi pengguna sebagai berikut. 
+
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{Kebutuhan Fungsional} \\
+    Kebutuhan fungsional mencakup fitur-fitur utama yang harus disediakan oleh sistem agar dapat memenuhi tujuan utamanya. Berdasarkan analisis kode dan dokumen, kebutuhan tersebut dirangkum sebagai berikut:
+    \begin{table}[H]
+    \centering
+    \caption{Kebutuhan Fungsional simPLAN}
+    \label{tab:kebutuhan_fungsional}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|p{0.5cm}|p{5cm}|p{10cm}|}
+        \hline
+        \textbf{No.} & \textbf{Kebutuhan Fungsional} & \textbf{Deskripsi} \\ \hline
+        1 & Autentikasi dan Otorisasi Pengguna &
+        Sistem harus dapat melakukan autentikasi pengguna melalui halaman login (email/password). Sistem menggunakan token-based authentication (Laravel Sanctum) untuk mengelola sesi. \\ \hline
+        2 & Manajemen Data Jadwal Voyage Kapal &
+        Pengguna (Operator) dapat memasukkan data jadwal voyage secara batch dengan menyalin dari format teks/Excel. Sistem mampu mem-parsing teks input menjadi data terstruktur (Pelabuhan, ETA, ETD). Pengguna dapat melihat, mengedit (mengganti seluruh voyage), dan menghapus data jadwal per voyage. \\ \hline
+        3 & Manajemen Data Docking &
+        Pengguna (Operator) dapat menambah, melihat, mengedit, dan menghapus data periode docking kapal melalui form. Sistem mencatat riwayat perubahan data docking (jenis: AWAL, NODIN, REAL). Sistem mencatat informasi tambahan seperti lokasi dan status darurat. \\ \hline
+        4 & Visualisasi dan Verifikasi Rencana (Plan Copy) &
+        Sistem harus menampilkan visualisasi gabungan jadwal voyage dan docking untuk semua kapal dalam format timeline/matriks. Sistem harus secara otomatis mendeteksi dan menandai konflik jadwal (kapal berbeda di pelabuhan dan waktu yang sama). Jadwal docking menimpa jadwal voyage pada periode yang sama. \\ \hline
+        5 & Publikasi Rencana (Plan Public) &
+        Pengguna (Operator/Supervisor) dapat mempublikasikan jadwal per voyage dari Plan Copy ke Plan Public setelah verifikasi. \\ \hline
+        8 & Ekspor Data &
+        Sistem menyediakan fungsi untuk mengekspor data Plan Copy dan Plan Public ke format Excel (.xlsx). Pengguna dapat menentukan rentang tanggal untuk ekspor. \\ \hline
+    \end{tabular}
+    }%
+    \end{table}
+
+    \item \textbf{Kebutuhan Non-Fungsional} \\
+    Kebutuhan non-fungsional (NFR) menjelaskan mengenai kriteria kualitas dan batasan operasional dari sistem simPLAN. NFR ini memastikan bahwa sistem tidak hanya fungsional tetapi juga andal, efisien, dan aman. Berdasarkan arsitektur dan tujuan sistem, kebutuhan non-fungsional dirangkum dalam \ref{tab:kebutuhan_non_fungsional}.
+    
+    \begin{table}[H]
+    \centering
+    \caption{Kebutuhan Non-Fungsional simPLAN}
+    \label{tab:kebutuhan_non_fungsional}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|p{3.5cm}|p{11.5cm}|}
+        \hline
+        \textbf{Atribut Kualitas} & \textbf{Deskripsi Persyaratan} \\ \hline
+        \textbf{Performa} &
+        Sistem harus menjamin latensi rendah dan waktu respons yang cepat, khususnya pada modul visualisasi jadwal (Plan Copy/Public) yang padat data dan selama pemrosesan data \textit{batch}. Waktu muat halaman aplikasi harus diminimalisir untuk menunjang efisiensi operasional. \\ \hline
+        \textbf{Skalabilitas} &
+        Arsitektur sistem, yang mengadopsi pendekatan N-tier (Laravel backend, React frontend) dan dikemas menggunakan Docker, harus mendukung skalabilitas horizontal maupun vertikal untuk mengakomodasi peningkatan volume data (jadwal, kapal) di masa depan tanpa degradasi performa. \\ \hline
+        \textbf{Keamanan} &
+        Sistem wajib mengimplementasikan mekanisme keamanan yang robust untuk melindungi integritas dan kerahasiaan data operasional. Ini mencakup autentikasi pengguna berbasis token (Laravel Sanctum), enkripsi data \textit{in-transit}, dan penerapan kontrol akses berbasis peran (\textit{Role-Based Access Control}) yang ketat. \\ \hline
+        \textbf{Usabilitas} &
+        Antarmuka pengguna (UI) harus dirancang dengan prinsip \textit{user-centered design} agar intuitif dan meminimalkan kurva belajar bagi operator. Visualisasi data harus jelas, informatif, dan fungsional. Proses input data (misalnya, \textit{copy-paste} dari spreadsheet) harus disederhanakan untuk mengurangi potensi \textit{human error}. \\ \hline
+        \textbf{Reliabilitas} &
+        Sistem harus memiliki ketersediaan tinggi (\textit{high availability}) dan dapat diandalkan selama jam operasional. \\ \hline
+        \textbf{Maintainability} &
+        Maintainability ini dicapai melalui penerapan pola desain arsitektur yang terstruktur berbasis komponen dengan prinsip MVC. Digunakan pula alat bantu seperti Laravel Migration untuk manajemen skema database yang terkontrol. \\ \hline
+    \end{tabular}
+    }%
+    \end{table}
+
+    \item \textbf{Identifikasi Pengguna} \\
+    Berdasarkan hasil analisis fungsionalitas sistem diatas, kita dapat mengklasifikasikan pengguna utama sistem dalam tabel sebagai berikut:
+    \begin{table}[H]
+    \centering
+    \caption{Identifikasi Pengguna simPLAN}
+    \label{tab:identifikasi_pengguna}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|p{0.5cm}|p{3cm}|p{6cm}|p{6cm}|}
+        \hline
+        \textbf{No.} & \textbf{Kategori Pengguna} & \textbf{Deskripsi Tugas} & \textbf{Kebutuhan Sistem} \\ \hline
+        1 & Operator Perencanaan &
+        Menyusun data jadwal kapal dan data docking kapal. Memperbarui, mengelola (edit/hapus), dan memonitor jadwal operasional kapal penumpang. Melakukan verifikasi awal jadwal dan mendeteksi konflik. Mempublikasikan jadwal yang sudah diverifikasi. &
+        Fitur input data jadwal (batch dari teks) dan docking (form). Fitur pengelolaan (CRUD) jadwal voyage dan docking. Fitur pratinjau visual (timeline/Gantt chart) dengan deteksi konflik otomatis. Fitur publikasi jadwal per voyage. Validasi data input. \\ \hline
+        2 & Supervisor Operasional &
+        Melakukan verifikasi akhir dan monitoring perencanaan jadwal kapal yang disusun operator. Memastikan tidak ada konflik sebelum dipublikasikan. Melihat laporan kinerja operasional kapal (OTP). &
+        Akses ke fitur pratinjau (Plan Copy) untuk verifikasi. \\ \hline
+        3 & Pengguna Publik/Staf Cabang (Asumsi) &
+        Mengakses jadwal kapal yang sudah final dan dipublikasikan untuk wilayah operasional tertentu atau keseluruhan. &
+        Fitur visualisasi data rencana kapal yang sudah dipublikasikan (Plan Public). Akses hanya baca (read-only). \\ \hline
+    \end{tabular}
+    }%
+    \end{table}
+\end{enumerate}
+Selanjutnya, untuk memberikan gambaran visual mengenai interaksi antara pengguna dengan sistem, digunakan diagram use case berikut. Diagram ini menjelaskan hubungan antara aktor utama (Operator, Supervisor, Pengguna Publik) dengan fungsionalitas inti sistem simPLAN.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{foto/user-case.png}
+    \caption{Diagram Use Case Sistem simPLAN}
+    \label{fig:usecase_diagram}
+\end{figure}
+
+\subsection{Skenario Pengembangan}
+
+Skenario pengembangan sistem ini mengadopsi metode \textit{Extreme Programming} (XP) untuk memastikan fleksibilitas dan kualitas produk akhir yang tinggi melalui pendekatan yang tangkas (\textit{agile}). Metode XP menekankan pada siklus pengembangan yang singkat dan berulang, yang memungkinkan tim untuk beradaptasi dengan cepat terhadap perubahan kebutuhan pengguna. Seperti yang diilustrasikan dalam skema siklus hidup XP (lihat Gambar \ref{fig:xp_lifecycle}), proses ini terdiri dari lima tahapan utama yang saling berkelanjutan. Siklus dimulai dengan tahap \textbf{Planning} (Perencanaan) untuk menentukan ruang lingkup iterasi dan cerita pengguna. Dilanjutkan dengan tahap \textbf{Design} (Perancangan) yang mengutamakan kesederhanaan sebelum masuk ke tahap \textbf{Coding} (Pengodean) untuk mengimplementasikan fitur. Tahap \textbf{Testing} (Pengujian) dilakukan secara terus-menerus untuk menjamin fungsionalitas kode. Siklus ditutup dengan tahap \textbf{Listening} (Mendengarkan), di mana pengembang mengumpulkan umpan balik aktif dari pemangku kepentingan untuk mengevaluasi hasil dan merencanakan iterasi berikutnya.
+
+\begin{figure}[hbt!]
+    \centering
+    % Pastikan file 'image_0.png' berada dalam direktori yang sama dengan file .tex Anda
+    % Sesuaikan parameter 'width' jika ukuran gambar perlu diubah.
+    \includegraphics[width=0.95\textwidth]{foto/imagedev.png}
+    \caption{Siklus Hidup Extreme Programming (XP)}
+    \protect\cite{GeeksXP}
+    \label{fig:xp_lifecycle}
+\end{figure}
+
+\subsection{Arsitektur Sistem}
+Arsitektur sistem \textit{simPLAN} dirancang menggunakan pendekatan \textit{ layered architecture} yang memisahkan antara lapisan antarmuka pengguna, logika bisnis, dan basis data. Pendekatan ini dipilih karena kelebihannya dalam proses pengembangan perangkat lunak, yang memisahkan komponen sistem menjadi lapisan yang independen. Hal ini berakibat pada meningkatnya modularitas, skalabilitas, serta kemudahan dalam proses pengembangan dan pemeliharaan sistem \cite{Zhenan2023}.
+
+Secara umum, arsitektur sistem \textit{simPLAN} terdiri atas tiga lapisan utama sebagai berikut:
+\begin{enumerate}[label=\textbf{\alph*.}]
+    \item \textbf{Frontend} \\
+    Menyediakan antarmuka interaktif untuk pengguna sesuai dengan kebutuhan fungsional yang sudah direncanakan pada \ref{tab:kebutuhan_fungsional}. Komponen ini berfungsi untuk menampilkan jadwal kapal dalam format matriks waktu serta memfasilitasi interaksi pengguna seperti input, verifikasi, dan eksport data.
+    \item \textbf{Backend} \\
+    Bertindak sebagai lapisan yang menyimpan logika bisnis dan menjadi penghubung antara \textit{frontend} dan \textit{database}. Backend menanangi proses seperti autentikasi, manajemen data, serta algoritma untuk deteksi konflik waktu sandar kapal.
+    \item \textbf{Database} \\
+    Berfungsi sebagai tempat penyimpanan data operasional seperti data jadwal \textit{voyage} dan \textit{docking}. Sistem basis data dirancang secara struktural dan terhubung dengan \textit{backend} melalui model ORM (Eloquent)
+\end{enumerate}
+
+Dari \textit{layered architecture} tersebut, dilakukan kontainerisasi dengan menggunakan Docker. Kontainerisasi dilakukan untuk melakukan enkapsulasi terhadap komponen dari aplikasi dan dependensi yang dibutuhkannya dalam suatu lingkungan yang terisolasi. Dengan diterapkannya kontainerisasi ini, proses \textit{deployment} dan \textit{development} dapat berjalan dengan baik dalam segala \textit{platform} \cite{Muzumdar2024}. Berikut ditampilkan diagram \textit{layered architecture} yang di kontainerisasi dengan menggunakan Docker.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{foto/pelni_system_architecture.png}
+    \caption{\textit{Layered Architecture} dengan Docker Container}
+    \label{fig:docker_architecture_diagram}
+\end{figure}
+
+\subsection{\textit{Technology Stack}}
+
+Pengembangan sistem \textit{simPLAN} menggunakan serangkaian teknologi yang saling terintegrasi untuk mendukung kinerja, skalabilitas, serta kemudahan pengelolaan sistem. Pemilihan setiap komponen teknologi dilakukan berdasarkan kebutuhan fungsional sistem dan kesesuaian terhadap arsitektur berlapis yang telah dirancang. Secara umum, \textit{technology stack} sistem ini terdiri dari beberapa komponen sebagai berikut:
+
+\begin{enumerate}
+    \item \textbf{Frontend (Antarmuka Pengguna)} \\
+    Bagian antarmuka pengguna dikembangkan menggunakan \textbf{React.js}, sebuah pustaka JavaScript yang berorientasi pada pengembangan antarmuka berbasis komponen. React dipilih karena kemampuannya dalam membangun antarmuka yang dinamis, modular, dan mudah dipelihara. Untuk mendukung proses \textit{build} dan \textit{hot reload} selama pengembangan, digunakan \textbf{Vite} sebagai \textit{frontend bundler}. Selain itu, penerapan \textbf{Tailwind CSS} mempercepat proses penataan gaya antarmuka dengan pendekatan \textit{utility-first}, sehingga menghasilkan desain yang konsisten dan responsif.
+    
+    \item \textbf{Web Server dan Proxy} \\
+    Sistem \textit{simPLAN} menggunakan \textbf{Nginx} sebagai \textit{reverse proxy} sekaligus \textit{web server}. Nginx berperan sebagai penghubung antara permintaan pengguna dan layanan backend dengan meneruskan permintaan HTTP dari \textit{frontend} ke \textit{backend API}. Selain itu, Nginx digunakan untuk melayani berkas statis hasil kompilasi React dan melakukan manajemen lalu lintas jaringan agar sistem dapat menangani permintaan secara efisien. Pemilihan Nginx didasarkan pada kinerjanya yang ringan, dukungan konfigurasi fleksibel, serta kemampuan menangani beban akses yang tinggi.
+
+    \item \textbf{Backend (Logika Bisnis dan API)} \\ 
+    Lapisan backend dikembangkan menggunakan framework \textbf{Laravel 12} berbasis bahasa pemrograman PHP. Laravel dipilih karena mendukung pola arsitektur \textit{Model–View–Controller (MVC)} yang sejalan dengan konsep \textit{layered architecture}. Framework ini menyediakan fitur bawaan seperti \textit{routing}, \textit{middleware}, dan \textit{request validation} yang membantu dalam pengelolaan alur permintaan data antara frontend dan database. Selain itu, Laravel memiliki sistem ORM bernama \textbf{Eloquent} yang digunakan untuk mempermudah interaksi dengan basis data relasional. Dengan pendekatan ini, backend dapat menangani fungsi utama sistem seperti autentikasi, manajemen jadwal kapal, serta deteksi konflik waktu sandar secara efisien dan terstruktur.
+
+    \item \textbf{Caching Layer} \\
+    Untuk meningkatkan performa sistem, digunakan \textbf{Redis} sebagai layanan \textit{in-memory data store} yang berfungsi sebagai \textit{caching layer}. Redis digunakan untuk menyimpan data yang sering diakses, seperti hasil query dan informasi sesi pengguna, sehingga waktu respon sistem dapat dikurangi secara signifikan. Integrasi Redis dengan Laravel dilakukan melalui konfigurasi \textit{cache driver} bawaan yang memungkinkan sinkronisasi data secara cepat antara lapisan backend dan memori sementara. Penggunaan Redis juga membantu mengurangi beban akses langsung ke basis data utama.
+
+    \item \textbf{Database (Penyimpanan Data)} \\
+    Lapisan penyimpanan data sistem menggunakan \textbf{MariaDB}, sebuah sistem manajemen basis data relasional (RDBMS) yang merupakan turunan dari MySQL. Pemilihan MariaDB didasarkan pada kompatibilitasnya yang tinggi dengan MySQL, performa yang andal, serta dukungan komunitas yang luas. MariaDB menyimpan seluruh data operasional seperti informasi jadwal kapal, pengguna, dan data pelabuhan. Interaksi antara Laravel dan MariaDB dilakukan melalui Eloquent ORM untuk memastikan integritas data dan meminimalisasi penulisan kueri SQL secara manual.
+
+    \item \textbf{Lingkungan Pengembangan dan Kontainerisasi} \\
+    Seluruh komponen sistem dijalankan dalam lingkungan terisolasi menggunakan \textbf{Docker Compose}. Proses kontainerisasi mencakup layanan \textit{PHP-FPM}, \textit{Node.js}, \textit{Nginx}, \textit{MariaDB}, dan \textit{Redis} yang saling terhubung melalui \textit{virtual network}. Pendekatan ini memastikan konsistensi konfigurasi antara lingkungan pengembangan dan produksi, serta mempermudah proses \textit{deployment}. Dengan memanfaatkan Docker, sistem \textit{simPLAN} dapat dijalankan pada berbagai platform tanpa ketergantungan pada konfigurasi lokal pengembang.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Ringkasan Teknologi yang Digunakan pada Sistem \textit{simPLAN}}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Komponen} & \textbf{Teknologi yang Digunakan} \\ \hline
+Frontend & React.js, Vite, Tailwind CSS \\ \hline
+Web Server & Nginx \\ \hline
+Backend & Laravel 12 (PHP 8.2) \\ \hline
+Caching & Redis \\ \hline
+Database & MariaDB 10.6 \\ \hline
+Containerization & Docker, Docker Compose \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Proses Implementasi}
+Proses implementasi sistem \textit{simPLAN} menerjemahkan desain arsitektur dan kebutuhan pengguna menjadi kode fungsional. Proses ini dibagi menjadi beberapa tahapan utama yang berjalan paralel antara pengembangan \textit{backend} dan \textit{frontend}, yang dikontainerisasi dalam lingkungan Docker.
+
+\begin{enumerate}
+    \item \textbf{Penyiapan Lingkungan Pengembangan} \\
+    Implementasi diawali dengan konfigurasi lingkungan pengembangan menggunakan \textbf{Docker Compose}. 
+    Berkas \texttt{docker-compose.yml} mendefinisikan semua layanan yang dibutuhkan: 
+    \texttt{nginx} (web server), 
+    \texttt{pelni\_backend} (PHP-FPM),
+    \texttt{pelni\_frontend} (Node.js/Vite),
+    \texttt{db} (MariaDB),
+    dan \texttt{redis} (caching). 
+    Cuplikan konfigurasi berikut menunjukkan definisi masing-masing layanan dalam proyek.
+
+    \begin{lstlisting}[language=YAML, caption={Cuplikan dari docker-compose.yml}, label={lst:docker}]
+services:
+  app:
+    build:
+      context: ./pelni_backend
+      dockerfile: Dockerfile
+    container_name: simplan_app
+    restart: unless-stopped
+    working_dir: /var/www/
+    volumes:
+      - ./pelni_backend:/var/www
+    networks:
+      - simplan-network
+
+  frontend:
+    build:
+      context: ./pelni_frontend
+      dockerfile: Dockerfile
+    container_name: simplan_frontend
+    restart: unless-stopped
+    volumes:
+      - ./pelni_frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    networks:
+      - simplan-network
+\end{lstlisting}
+
+    \item \textbf{Implementasi Backend (API)} \\
+    Pengembangan \textit{backend} menggunakan \textbf{Laravel} difokuskan pada pembuatan API \textit{endpoint} yang \textit{robust} dan aman untuk melayani permintaan dari \textit{frontend}. 
+    Lapisan backend ini mengatur interaksi dengan basis data, autentikasi pengguna, serta logika bisnis utama sistem.
+
+    \begin{itemize}
+        \item \textbf{Model dan Migrasi:} \\
+        Model \texttt{Jadwal} digunakan untuk merepresentasikan tabel jadwal pelayaran dalam basis data. 
+        Melalui fitur \textit{Eloquent ORM}, atribut seperti nama kapal, rute, pelabuhan, waktu tiba, dan waktu berangkat dapat diakses secara langsung oleh sistem.
+
+        \begin{lstlisting}[language=PHP, caption={Model Eloquent Jadwal}, label={lst:model-jadwal}]
+class Jadwal extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'voyage',
+        'nama_kapal',
+        'rute',
+        'pelabuhan',
+        'waktu_tiba',
+        'waktu_berangkat',
+    ];
+}
+\end{lstlisting}
+
+        \item \textbf{Autentikasi:} \\
+        Komponen autentikasi memastikan hanya pengguna yang terverifikasi yang dapat mengakses API. 
+        Potongan kode berikut memperlihatkan logika dasar proses \textit{login}, termasuk validasi kredensial dan pembuatan token autentikasi menggunakan Laravel Sanctum.
+        \newpage
+
+        \begin{lstlisting}[language=PHP, caption={Logika Login}, label={lst:auth-controller}]
+public function login(Request $request)
+{
+    $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+    ]);
+
+    if (!Auth::attempt($request->only('email', 'password'))) {
+        throw ValidationException::withMessages([
+            'email' => ['Kredensial tidak cocok.'],
+        ]);
+    }
+
+    $user = $request->user();
+    $user->tokens()->delete();
+    $token = $user->createToken('auth-token')->plainTextToken;
+}
+\end{lstlisting}
+
+        \item \textbf{Routing API:} \\
+        File \texttt{api.php} mendefinisikan endpoint sistem, mencakup rute otentikasi dan pengelolaan jadwal sebagai berikut:
+
+        \begin{lstlisting}[language=PHP, caption={Definisi Rute API}, label={lst:api-routes}]
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\JadwalController;
+Route::post('/login', [AuthController::class, 'login']);
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/jadwal', [JadwalController::class, 'index']);
+    Route::post('/jadwal/batch', [JadwalController::class, 'storeBatch']);
+    Route::post('/logout', [AuthController::class, 'logout']);
+});
+\end{lstlisting}
+    \end{itemize}
+
+    \item \textbf{Implementasi Frontend (UI)} \\
+    Pengembangan antarmuka pengguna (\textit{frontend}) menggunakan \textbf{React} dengan \textbf{Vite} sebagai alat pengembangan. 
+    Aplikasi ini menggunakan \textit{client-side routing} untuk mengatur navigasi antarhalaman seperti login, dashboard, dan input jadwal. 
+    Cuplikan kode berikut memperlihatkan struktur utama \textit{routing} pada aplikasi.
+
+    \begin{lstlisting}[language=JavaScript, caption={Routing Halaman}, label={lst:app-jsx}]
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/menu" element={<MainLayout />}>
+          <Route index element={<DashboardPage />} />
+          <Route path="input-jadwal" element={<InputJadwalPage />} />
+          <Route path="plan-copy" element={<PlanPreviewPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
+\end{lstlisting}
+
+    \item \textbf{Implementasi Fitur Deteksi dan Visualisasi} \\
+    Salah satu komponen penting sistem adalah kemampuan mendeteksi konflik sandar antar kapal. 
+    Algoritma deteksi ini bekerja dengan memeriksa jadwal kapal yang berada di pelabuhan yang sama pada waktu beririsan. 
+    Pseudocode berikut menggambarkan logika proses deteksi konflik tersebut.
+
+    \newpage
+
+    \begin{lstlisting}[caption={Pseudocode Sederhana (Fungsi Utama Deteksi Konflik)}, label={lst:pseudo-simple}]
+    ALGORITHM SimpleConflictDetection
+      Input: scheduleCollection // Koleksi semua jadwal per kapal
+      Output: conflictList     // List berisi PASANGAN konflik
+    
+    BEGIN
+      // FASE 1: INDEKSASI DATA (Sama seperti sebelumnya)
+      // Ubah data dari per-Kapal menjadi per-Tanggal dan per-Pelabuhan
+      INITIALIZE schedulesByPortAndDate AS new Map
+      
+      FOR EACH kapal IN scheduleCollection:
+        FOR EACH date IN scheduleCollection[kapal]:
+          FOR EACH entry IN scheduleCollection[kapal][date]:
+            ADD {kapal, entry.waktu} TO schedulesByPortAndDate[date][entry.pelabuhan]
+          END FOR
+        END FOR
+      END FOR
+    
+      // FASE 2: DETEKSI PASANGAN KONFLIK (Versi Sederhana)
+      INITIALIZE conflictList AS new List
+      
+      FOR EACH date IN schedulesByPortAndDate.keys():
+        FOR EACH resource IN schedulesByPortAndDate[date].keys():
+          
+          LET bookings = schedulesByPortAndDate[date][resource]
+          
+          IF COUNT(bookings) < 2 THEN
+            CONTINUE // Tidak mungkin ada konflik
+          END IF
+    
+          // Perbandingan berpasangan (Pairwise comparison)
+          FOR i FROM 0 TO COUNT(bookings) - 2:
+            FOR j FROM i + 1 TO COUNT(bookings) - 1:
+              
+              LET bookingA = bookings[i]
+              LET bookingB = bookings[j]
+    
+              // Konversi waktu (misal: "09:00-11:00" -> {start: 540, end: 660})
+              LET intervalA = parseTimeRange(bookingA.waktu)
+              LET intervalB = parseTimeRange(bookingB.waktu)
+    
+              // Cek tumpang-tindih interval (inti logika)
+              IF (intervalA.start < intervalB.end) AND (intervalB.start < intervalA.end) THEN
+                // Konflik terdeteksi
+                LET conflict = { date, resource, 
+                                 item1: bookingA, item2: bookingB }
+                ADD conflict TO conflictList
+              END IF
+              
+            END FOR
+          END FOR
+        END FOR
+      END FOR
+    
+      RETURN conflictList
+    END ALGORITHM
+    \end{lstlisting}
+
+    \item \textbf{Integrasi dan Deployment Awal} \\
+    Setelah seluruh komponen selesai dikembangkan, tahap berikutnya adalah integrasi dan pengujian awal. 
+    \textbf{Nginx} dikonfigurasi sebagai \textit{reverse proxy} untuk mengarahkan permintaan API ke layanan Laravel (\texttt{/api}) dan permintaan lain ke React. 
+    Konfigurasi ini memungkinkan kedua layanan berjalan berdampingan dalam satu domain dan port yang sama. 
+    Cuplikan berikut memperlihatkan konfigurasi dasar yang digunakan.
+
+    \begin{lstlisting}[language=bash, caption={Konfigurasi Nginx Reverse Proxy}, label={lst:nginx-conf}]
+server {
+    listen 80;
+    index index.php index.html;
+    server_name localhost;
+    root /var/www/public;
+    
+    location /api {
+        try_files $uri /index.php?$query_string;
+    }
+
+    location / {
+        proxy_pass http://frontend:5173;
+        proxy_set_header Host $host;
+    }
+
+    location ~ \.php$ {
+        try_files $uri =404;
+        fastcgi_pass app:9000;
+    }
+}
+\end{lstlisting}
+\end{enumerate}

@@ -1,0 +1,231 @@
+\documentclass{file/KP-ITS}
+
+%%% ==========================
+%%%  PAKET DASAR
+%%% ==========================
+\usepackage{graphicx}
+\usepackage{color,xcolor}
+\usepackage{multirow,longtable,array,colortbl,booktabs,float}
+\usepackage{ifthen,fancyhdr,caption,parskip,listings,hyperref}
+\usepackage[labelsep=quad]{caption}
+\usepackage{pdfpages}
+
+%%% =========================
+%%%  PENYETELAN HALAMAN
+%%% ==========================
+\setlength{\parindent}{0.75cm} % Indentasi paragraf
+\renewcommand{\proofname}{Bukti}
+
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+
+\captionsetup[table]{skip=5pt}
+
+%%% ==========================
+%%%  PEWARNAAN CODE
+%%% ==========================
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codeblack}{rgb}{0,0,0}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+% Bahasa YAML
+\lstdefinelanguage{YAML}{
+  keywords={true,false,null,y,n},
+  keywordstyle=\color{magenta}\bfseries,
+  basicstyle=\ttfamily\small,
+  comment=[l]{\#},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{blue},
+  morestring=[b]',
+  morestring=[b]",
+  literate =
+   *{:}{{{\color{black}:}}}{1}
+    {-}{{{\color{black}-}}}{1}
+    {>}{{{\color{black}>}}}{1}
+    {|}{{{\color{black}|}}}{1}
+}
+
+% Bahasa JavaScript
+\lstdefinelanguage{JavaScript}{
+  keywords={
+    break, case, catch, class, const, continue, debugger, default, delete, do,
+    else, export, extends, finally, for, function, if, import, in, instanceof,
+    let, new, return, super, switch, this, throw, try, typeof, var, void, while,
+    with, yield
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywords={
+    async, await, Promise
+  },
+  ndkeywordstyle=\color{teal}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=true,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{red},
+  morestring=[b]',
+  morestring=[b]",
+}
+
+
+% Style umum untuk semua bahasa
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codeblack},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    columns=fullflexible,
+    numbers=left,
+    numbersep=6pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\hypersetup{
+    colorlinks,
+    linkcolor={black},
+    citecolor={black},
+    urlcolor={black}
+}
+
+%%% ==========================
+%%%  TEORI DAN LINGKUNGAN
+%%% ==========================
+\newtheorem{defn}{Definisi}[section]
+\newtheorem{teo}[defn]{Teorema}
+\newtheorem{thm}{Teorema}[section]
+\newtheorem{lemma}[defn]{Lemma}
+\newtheorem{lemmas}[thm]{Lemma}
+\newtheorem{cor}[defn]{Akibat}
+\theoremstyle{definition}
+\newtheorem{con}[defn]{Contoh}
+\theoremstyle{plain}
+\newtheorem{prop}[defn]{Proposisi}
+
+\renewcommand{\thethm}{\arabic{chapter}.\arabic{thm}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+%%% ==========================
+%%%  AWAL DOKUMEN
+%%% ==========================
+\begin{document}
+
+\makeatletter
+\renewcommand{\thelstlisting}{\arabic{chapter}.\arabic{lstlisting}}
+\makeatother
+
+% input data
+\input{file/KP-data}
+\BagianAwal
+\Cover
+\LembarJudul
+\TitlePage
+\LembarPengesahanDepartemen
+\LembarPengesahanInstansi
+\LembarOrisinalitas
+
+%%%%%%%%%%%%%%%%%%%%%%%%  Kata Pengantar %%%%%%%%%%%%%%%5%%%%%%%%%%
+\restoregeometry
+\KataPengantar
+Puji syukur penulis panjatkan kehadirat Tuhan Yang Maha Esa, karena atas rahmat dan karunia-Nya, penulis dapat menyelesaikan Kerja Praktik (KP) serta menyusun laporannya yang berjudul \textbf{"Pengembangan Sistem Deteksi dan Visualisasi Jadwal Sandar Kapal Berbasis Web pada PT. Pelayaran Nasional Indonesia"} dengan baik dan tepat waktu. Laporan ini disusun untuk memenuhi salah satu syarat kelulusan mata kuliah wajib Kerja Praktik (KP) di Departemen Matematika, Institut Teknologi Sepuluh Nopember.
+
+Penulis menyadari bahwa penyusunan laporan ini tidak akan terwujud tanpa adanya bantuan, bimbingan, dan dukungan moril maupun materiil dari berbagai pihak. Oleh karena itu, pada kesempatan ini penulis ingin mengucapkan terima kasih yang tulus kepada:
+
+\begin{itemize}
+    \item Ayah dan Bunda dan serta seluruh keluarga tercinta yang telah memberikan doa, kasih sayang, dan dukungan tanpa henti kepada penulis.
+    \item Ibu Adilina Gurki Sembiring, selaku Manager Divisi Operasi Angkutan Penumpang di PT. Pelayaran Nasional Indonesia (Persero) yang telah memberikan izin dan kesempatan kepada penulis untuk melaksanakan Kerja Praktik.
+    \item Mbak Elissa Makna Tiara, selaku pembimbing lapangan yang telah membimbing selama penulis melakukan kerja praktik di PT. PELNI
+    \item Bapak Feri, selaku staff pada divisi Operasi Angkutan Penumpang sekaligus sebagai rekan kerja yang telah memberikan banyak ilmu praktis dan ide aplikatif seputar manajemen perkapalan selama penulis berada menjalankan tugas di PT. PELNI
+    \item Seluruh staff dan karyawan di divisi Operasi Angkutan Penumpang PT. PELNI yang telah menerima penulis dengan baik dan banyak membantu selama kegiatan kerja praktik berlangsung.
+\end{itemize}
+
+Penulis mempersembahkan laporan ini sebagai bukti kontribusi awal dalam pengembangan sistem di PT. Pelayaran Nasional Indonesia. Potensi pengembangan dari topik ini, terutama dalam hal optimalisasi performa sistem web dan penyempurnaan algoritma visualisasi data, membuka peluang untuk penelitian yang lebih komprehensif. Penulis berharap proyek ini dapat menjadi titik awal yang kuat untuk dilanjutkan dalam penyusunan Tugas Akhir. Dengan demikian, penulis sangat terbuka terhadap diskusi dan saran yang dapat mempertajam arah penelitian di masa depan. Semoga laporan ini dapat memberikan kontribusi yang bermanfaat.
+
+%%%%%%%%%%%%%%%%%%%%%%%%  Abstrak  %%%%%%%%%%%%%%%5%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%  Daftar  %%%%%%%%%%%%%%%5%%%%%%%%%%
+
+\DaftarIsi\raggedbottom
+
+\DaftarGambar
+
+\DaftarTabel
+
+\DaftarSimbol
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{l c X}
+    $J_i$ & : & Jarak laut dari pelabuhan $i$ ke pelabuhan $i+1$ \\
+    $V$ & : & Kecepatan rata-rata kapal \\
+    $F_i$ & : & Faktor Pasang Surut \\
+    $JL_i$ & : & Durasi waktu layar dari pelabuhan $i$ ke pelabuhan $i+1$ \\
+    $ETA_i$ & : & Estimasi waktu kedatangan (\textit{Estimated Time of Arrival}) di pelabuhan $i$ \\
+    $ETD_i$ & : & Estimasi waktu keberangkatan (\textit{Estimated Time of Departure}) dari pelabuhan $i$ \\
+    $L_i$ & : & Durasi waktu labuh atau sandar di pelabuhan $i$ \\
+    $\lfloor x \rfloor$ & : & Fungsi \textit{floor} (pembulatan nilai $x$ ke bawah ke bilangan bulat terdekat) \\
+\end{tabularx}
+\end{flushleft}
+%%%%%%%%%%%%%%%%%%%%%%%%  Daftar  %%%%%%%%%%%%%%%5%%%%%%%%%%
+
+\BagianInti
+
+\include{bab/bab1}
+
+\include{bab/bab2}
+
+\include{bab/bab3}
+
+\include{bab/bab4}
+
+\include{bab/bab5}
+
+\DaftarPustaka
+
+%%%%%%%%%%%%%%%%%%%%%%%%  Dafpus  %%%%%%%%%%%%%%%5%%%%%%%%%%
+
+\pagebreak
+\lampiran{\textit{Logbook} Kegiatan}
+\includegraphics[page=1, width=\textwidth]{file/logkp.pdf}
+\includegraphics[page=2, width=\textwidth]{file/logkp.pdf}
+\includegraphics[page=3, width=\textwidth]{file/logkp.pdf}
+\includegraphics[page=4, width=\textwidth]{file/logkp.pdf}
+
+\lampiran{Dokumentasi Kegiatan}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{foto/foto1.jpeg}
+    \caption{Lobby Kantor Pusat PT. Pelayaran Nasional Indonesia (Persero) di Jakarta}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{foto/foto2.jpeg}
+    \caption{Operational Room PT. Pelayaran Nasional Indonesia (Persero)}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{foto/foto3.jpeg}
+    \caption{Presentasi Project Kerja Praktik bersama Stakeholder di PT. Pelayaran Nasional Indonesia (Persero)}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%  Lampiran %%%%%%%%%%%%%%%5%%%%%%%%%%
+
+\pagebreak
+\Biodata{foto/FotoPenulis}
+Penulis bernama Fikri Ramadhan (NRP. 5002221001), adalah seorang mahasiswa Program Studi S-1 Departemen Matematika di Institut Teknologi Sepuluh Nopember. Penulis memiliki antusiasme yang tinggi dalam mengembangkan solusi perangkat lunak yang berdampak. Selama pelaksanaan Kerja Praktik di PT. Pelayaran Nasional Indonesia (Persero) , penulis telah merancang dan mengembangkan simPLAN, sebuah aplikasi web full-stack yang dirancang untuk menyederhanakan proses penjadwalan maritim. Proyek ini, yang merupakan implementasi dari topik laporan "Pengembangan Sistem Deteksi dan Visualisasi Jadwal Sandar Kapal Berbasis Web", dibangun menggunakan teknologi Laravel dan React. Aplikasi ini dirancang untuk menggantikan sistem manual berbasis spreadsheet yang sebelumnya digunakan, sehingga secara signifikan meningkatkan efisiensi operasional dan mengurangi potensi \textit{human error} di perusahaan. Penulis berkeinginan untuk terus menerapkan keterampilannya dalam pengembangan perangkat lunak dan pemecahan masalah untuk menghadapi berbagai tantangan baru di masa depan.
+%%%%%%%%%%%%%%%%%%%%%%%%  Bio Penulis  %%%%%%%%%%%%%%%5%%%%%%%%%%
+\end{document}

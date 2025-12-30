@@ -1,0 +1,169 @@
+\chapter{HASIL KERJA PRAKTIK}
+
+
+\section{Deskripsi Sistem simPLAN}
+Pengembangan sistem yang telah dirancang pada bab sebelumnya akan dijelaskan sebagai jawaban atas permasalahan yang diidentifikasi selama pelaksanaan kerja praktik. Sistem yang dikembangkan, simPLAN: \textit{Ship Scheduling and Planning Assistant}, merupakan aplikasi berbasis web yang berfungsi untuk membantu Divisi Operasi Angkutan Penumpang PT. PELNI (Persero) dalam mengelola, memvisualisasikan, dan mendeteksi konflik jadwal sandar kapal.
+
+\section{Fitur Utama Sistem}
+Sistem simPLAN dibangun untuk memenuhi kebutuhan fungsional yang telah diidentifikasi pada \ref{tab:kebutuhan_fungsional}. Fitur-fitur utama yang berhasil diimplementasikan pada sistem adalah sebagai berikut:
+\begin{itemize}
+    \item \textbf{Autentikasi dan Otorisasi Pengguna:} Sistem mengimplementasikan mekanisme \textit{login} untuk membatasi akses pengguna, khususnya bagi Operator dan Supervisor. Proses ini ditangani oleh \textit{backend} menggunakan Laravel Sanctum, sesuai dengan analisis pada \ref{tab:kebutuhan_fungsional}.
+
+    \item \textbf{Manajemen Data Jadwal Voyage Kapal:} Pengguna (Operator) dapat memasukkan data jadwal \textit{voyage} baru secara \textit{batch} dengan menyalin data dari format \textit{spreadsheet}. Sistem mampu melakukan \textit{parsing} data teks tersebut secara otomatis ke dalam format terstruktur yang siap disimpan ke basis data, seperti yang diimplementasikan pada \texttt{InputJadwalPage} di \textit{frontend} dan ditangani oleh \texttt{JadwalController} di \textit{backend}.
+
+    \item \textbf{Manajemen Data Docking:} Sistem menyediakan antarmuka untuk menambah, melihat, mengedit, dan menghapus data periode \textit{docking} kapal. Fitur ini juga mencatat riwayat dan jenis \textit{docking} (AWAL, NODIN, REAL) sesuai kebutuhan operasional.
+
+    \item \textbf{Visualisasi dan Verifikasi Rencana (Plan Copy):} Ini adalah fitur inti sistem. simPLAN menampilkan visualisasi gabungan dari jadwal \textit{voyage} dan \textit{docking} untuk semua kapal dalam format matriks waktu interaktif.
+
+    \item \textbf{Deteksi Konflik Otomatis:} Secara simultan dengan visualisasi, sistem secara otomatis menjalankan algoritma deteksi konflik (dibahas pada \ref{sec:implementasi_konflik}) untuk mengidentifikasi adanya jadwal sandar kapal yang tumpang tindih (kapal berbeda di pelabuhan dan waktu yang sama).
+
+    \item \textbf{Publikasi Rencana (Plan Public):} Setelah jadwal di \textit{Plan Copy} diverifikasi dan bebas konflik, Operator atau Supervisor dapat mempublikasikan jadwal per \textit{voyage} ke \textit{Plan Public} agar dapat diakses oleh pihak terkait lainnya.
+
+    \item \textbf{Ekspor Data:} Sistem menyediakan fungsionalitas untuk mengekspor data \textit{Plan Copy} dan \textit{Plan Public} ke dalam format \texttt{.xlsx} (Excel) berdasarkan rentang tanggal yang dipilih.
+\end{itemize}
+
+\section{Implementasi Antarmuka Pengguna}
+Antarmuka pengguna (\textit{User Interface}) sistem simPLAN dikembangkan menggunakan React.js dengan \textit{framework} CSS Tailwind. Desain antarmuka difokuskan pada usabilitas dan kejelasan visualisasi data, sesuai dengan kebutuhan non-fungsional pada \ref{tab:kebutuhan_non_fungsional}. Berikut adalah beberapa tampilan utama dari sistem yang telah diimplementasikan.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{foto/loginpage.png}
+    \caption{Tampilan Halaman Login Sistem simPLAN}
+    \label{fig:halaman_login}
+\end{figure}
+
+Gambar \ref{fig:halaman_login} menunjukkan halaman autentikasi sistem. Pengguna yang terdaftar (Operator atau Supervisor) dapat masuk ke sistem menggunakan email dan kata sandi yang telah divalidasi oleh \textit{backend}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{foto/inputjadwal.png}
+    \caption{Tampilan Fitur Input Jadwal (Parsing Teks)}
+    \label{fig:input_jadwal}
+\end{figure}
+
+Gambar \ref{fig:input_jadwal} menampilkan fitur \textit{input} data \textit{voyage} secara \textit{batch}. Operator dapat menyalin data dari \textit{spreadsheet} ke dalam \textit{textarea} yang tersedia. Sistem kemudian mem-parsing data tersebut menjadi format JSON terstruktur (terlihat di panel pratinjau) sebelum dikirim ke \textit{backend}, sesuai dengan alur implementasi yang dijelaskan pada Bab 3.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{foto/plancopy.png}
+    \caption{Visualisasi Jadwal (Plan Copy) dengan Deteksi Konflik}
+    \label{fig:plan_copy_konflik}
+\end{figure}
+
+Gambar \ref{fig:plan_copy_konflik} adalah tampilan utama dari modul \textit{Plan Copy}. Halaman ini menyajikan matriks waktu yang menampilkan jadwal \textit{voyage} (biru) dan \textit{docking} (oranye) dari seluruh kapal. Fitur deteksi konflik otomatis akan menyorot jadwal yang tumpang tindih dengan warna merah, sehingga memudahkan operator melakukan verifikasi.
+
+\section{Implementasi Fitur Unggulan: Deteksi Konflik}
+\label{sec:implementasi_konflik}
+
+Fitur deteksi konflik jadwal sandar kapal merupakan solusi inti yang ditawarkan simPLAN untuk mengatasi permasalahan verifikasi manual yang memakan waktu dan berisiko \textit{human error}. Implementasi fitur ini didasarkan pada pendekatan perbandingan interval waktu tumpang tindih, seperti yang telah dijelaskan pada proses implementasi di Bab 3.
+
+Algoritma ini diimplementasikan pada sisi \textit{frontend} (dalam berkas \texttt{jadwalUtils.js}) agar dapat memberikan umpan balik visual secara \textit{real-time} kepada operator saat melihat \textit{Plan Copy}. Alur kerja algoritma adalah sebagai berikut:
+\begin{enumerate}
+    \item \textbf{Pengumpulan Data:} Fungsi deteksi mengambil seluruh data jadwal (termasuk \textit{voyage} dan \textit{docking}) yang telah dimuat dari \textit{backend}.
+    \item \textbf{Iterasi dan Perbandingan:} Algoritma melakukan iterasi ganda (\textit{nested loop}) untuk membandingkan setiap segmen jadwal (Jadwal A) dengan segmen jadwal lainnya (Jadwal B).
+    \item \textbf{Logika Pengecekan Konflik:} Konflik terdeteksi jika dua jadwal yang dibandingkan memenuhi semua kondisi berikut:
+    \begin{itemize}
+        \item Kapal pada Jadwal A \textbf{tidak sama} dengan kapal pada Jadwal B.
+        \item Pelabuhan pada Jadwal A \textbf{sama} dengan pelabuhan pada Jadwal B.
+        \item Periode waktu sandar (antara ETA dan ETD) Jadwal A \textbf{tumpang tindih} (\textit{overlap}) dengan periode waktu sandar Jadwal B.
+    \end{itemize}
+    \item \textbf{Visualisasi Konflik:} Setiap jadwal yang teridentifikasi sebagai konflik akan ditandai dan disimpan dalam sebuah \textit{state}. \textit{State} ini kemudian digunakan oleh komponen React untuk memberikan penanda visual (warna latar merah) pada sel matriks yang relevan, seperti yang ditunjukkan pada \ref{fig:plan_copy_konflik}.
+\end{enumerate}
+
+\section{Hasil Pengujian Sistem}
+\label{sec:hasil_pengujian}
+
+Pengujian sistem dilakukan secara fungsional selama tahap pengembangan, sesuai dengan alokasi waktu pada \ref{TabelJadwalKegiatan}. Pengujian fungsional dilakukan untuk memastikan bahwa setiap fitur yang diimplementasikan telah berjalan sesuai dengan kebutuhan fungsional pada \ref{tab:kebutuhan_fungsional}.
+
+Uji coba dilakukan dengan user operator. Skenario pengujian utama meliputi:
+\begin{itemize}
+    \item \textbf{Pengujian Input Data:} Mencoba memasukkan data jadwal dari format Excel yang umum digunakan staf. Hasilnya, sistem berhasil mem-parsing data dengan akurat.
+    \item \textbf{Pengujian Deteksi Konflik:} Membuat skenario jadwal tumpang tindih secara sengaja. Hasilnya, sistem berhasil mengidentifikasi dan memberikan penanda visual pada jadwal yang konflik.
+    \item \textbf{Pengujian Manajemen Docking:} Menambahkan jadwal \textit{docking} pada periode yang sama dengan jadwal \textit{voyage}. Hasilnya, sistem menampilkan jadwal \textit{docking} sebagai prioritas (menimpa \textit{voyage}).
+    \item \textbf{Pengujian Fungsionalitas CRUD:} Memastikan fitur tambah, edit (ganti \textit{voyage}), hapus, dan publikasi jadwal berjalan lancar.
+\end{itemize}
+
+\subsection{Studi Kasus: Alur Verifikasi dan Perbaikan Konflik}
+Untuk membuktikan bahwa fungsionalitas aplikasi berjalan secara praktis dan tidak hanya teoretis, dilakukan sebuah studi kasus pengujian yang mengsimulasikan alur kerja operator. Alur ini mencakup identifikasi konflik visual, perbaikan data pada sumber eksternal (Excel), dan verifikasi ulang hasil pembaruan data di sistem.
+
+\subsubsection{Langkah 1: Identifikasi Konflik Awal pada UI}
+Pada skenario awal, operator memasukkan data jadwal \textit{voyage} untuk KM. LABOBAR dan KM. PANGRANGO dari \textit{spreadsheet}. Setelah data diproses, operator membuka modul \textit{Plan Copy}. Sistem secara otomatis mendeteksi dan menyorot adanya konflik sandar kapal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{foto/contoh_konflik_ui.png}
+    \caption{Tampilan \textit{Plan Copy} dengan Deteksi Konflik Aktif}
+    \label{fig:contoh_konflik_ui}
+\end{figure}
+
+Seperti yang ditunjukkan pada Gambar \ref{fig:contoh_konflik_ui}, jadwal sandar KM. LABOBAR dan KM. PANGRANGO mengalami tumpang tindih pada pelabuhan ambon. Lalu, sistem memberikan penanda visual berwarna merah pada sel jadwal yang berbenturan, membuktikan bahwa algoritma deteksi konflik berjalan sesuai rancangan.
+
+\subsubsection{Langkah 2: Perbaikan Data di Sumber (Spreadsheet)}
+Menindaklanjuti temuan konflik tersebut, operator kembali ke berkas \textit{spreadsheet} (.xlsx) yang menjadi sumber data. Sebagai contoh, operator melakukan perubahan terhadap jadwal KM. PANGRANGO dengan mengubah faktor pasang surut yang semulanya 0 menjadi 8 yang berakibat pergeseran pada waktu keseluruhan jadwal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{foto/preedit.png}
+    \caption{Tabel Jadwal KM. PANGRANGO Sebelum Diubah}
+    \label{fig:tabel_jadwal_awal}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{foto/postedit.png}
+    \caption{Tabel Jadwal KM. PANGRANGO Setelah Diubah}
+    \label{fig:tabel_jadwal_awal}
+\end{figure}
+
+\subsubsection{Langkah 3: Pembaruan Jadwal ke Sistem}
+Setelah data di \textit{spreadsheet} diperbaiki, operator menyalin \textit{(copy)} rentang data yang telah diperbarui. Operator kemudian kembali modul "Jadwal Voyage" pada sistem simPLAN dan memilih fitur \textit{edit} pada dropdown aksi, yang kemudian menempelkan data baru tersebut ke dalam \textit{textarea} yang tersedia. Sistem mem-parsing ulang data teks tersebut dan memperbarui data \textit{voyage} yang ada di basis data.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{foto/pasteedit.png}
+    \caption{Tampilan \textit{Edit} Jadwal pada Dropdown Aksi}
+    \label{fig:tabel_jadwal_awal}
+\end{figure}
+
+\subsubsection{Langkah 4: Hasil Akhir (Konflik Teratasi)}
+Untuk memverifikasi hasil perbaikan, operator kembali mengakses modul \textit{Plan Copy}. Sistem memuat ulang data jadwal yang telah diperbarui dari \textit{backend}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{foto/contoh_konflik_solved.png}
+    \caption{Tampilan \textit{Plan Copy} Setelah Perubahan Jadwal pada KM. PANGRANGO}
+    \label{fig:contoh_konflik_solved}
+\end{figure}
+Seperti yang ditunjukkan pada Gambar \ref{fig:contoh_konflik_solved}, penanda visual konflik berwarna merah telah hilang. Ini membuktikan bahwa alur kerja—mulai dari deteksi masalah, proses perbaikan di luar sistem, hingga pembaruan data melalui fitur \textit{input batch}—berhasil diimplementasikan dan menyelesaikan masalah operasional yang dihadapi pengguna.
+
+Secara keseluruhan, hasil pengujian fungsional dan studi kasus ini menunjukkan bahwa sistem simPLAN telah memenuhi kebutuhan utama pengguna dan dapat beroperasi sesuai dengan rancangan untuk membantu digitalisasi dan mengurangi \textit{human error} dalam perencanaan jadwal.
+
+\section{Pembahasan Hasil}
+Bagian ini membahas pencapaian dari hasil kerja praktik serta mengidentifikasi keterbatasan yang ada sebagai bahan evaluasi untuk pengembangan di masa mendatang.
+
+\subsection{Kontribusi Sistem}
+Pengembangan sistem simPLAN memberikan kontribusi langsung terhadap proses bisnis di Divisi Operasi Angkutan Penumpang PT. PELNI (Persero). Kontribusi utama dari sistem ini adalah:
+\begin{itemize}
+    \item \textbf{Digitalisasi dan Sentralisasi Data:} Mengubah proses perencanaan jadwal dari yang sebelumnya tersebar di berbagai berkas \textit{spreadsheet} menjadi terpusat dalam satu basis data.
+    \item \textbf{Efisiensi Waktu Verifikasi:} Mengotomatisasi proses deteksi konflik jadwal sandar. Hal ini secara signifikan mengurangi waktu yang dibutuhkan operator untuk melakukan verifikasi manual.
+    \item \textbf{Minimalisasi \textit{Human Error}:} Dengan adanya deteksi otomatis, risiko kesalahan manusia dalam mengidentifikasi jadwal tumpang tindih dapat diminimalisasi.
+    \item \textbf{Visualisasi Data yang Lebih Baik:} Menyediakan antarmuka visual yang interaktif (matriks waktu) untuk memantau keseluruhan rencana operasional kapal, yang lebih mudah dipahami dibandingkan \textit{spreadsheet} tradisional.
+\end{itemize}
+Inisiatif pengembangan simPLAN ini sejalan dengan temuan pada Fase I (Observasi) di Bab 3, di mana penulis mengidentifikasi kebutuhan akan adanya digitalisasi untuk membantu proses perencanaan jadwal.
+
+\subsection{Keterbatasan Sistem}
+Selama proses pengembangan dalam durasi kerja praktik yang terbatas, terdapat beberapa keterbatasan pada sistem simPLAN yang berhasil diidentifikasi:
+\begin{itemize}
+    \item \textbf{Manajemen Pengguna Terbatas:} Sistem belum mengimplementasikan fitur untuk manajemen pengguna (tambah/edit/hapus pengguna) secara dinamis melalui antarmuka. Penambahan pengguna masih harus dilakukan langsung melalui basis data.
+    \item \textbf{Fitur Notifikasi:} Sistem belum dilengkapi dengan modul notifikasi \textit{real-time} (misalnya, notifikasi email atau \textit{pop-up}) jika terjadi konflik saat data baru dimasukkan.
+    \item \textbf{Cakupan Deteksi Konflik:} Algoritma deteksi konflik saat ini hanya berfokus pada waktu sandar di pelabuhan. Belum ada deteksi untuk konflik lain, seperti ketersediaan kru atau sumber daya pelabuhan.
+\end{itemize}
+
+\subsection{Saran Pengembangan Lanjutan}
+Berdasarkan keterbatasan yang telah dipaparkan, terdapat beberapa saran pengembangan yang dapat dilakukan di masa mendatang untuk menyempurnakan sistem simPLAN:
+\begin{itemize}
+    \item \textbf{Implementasi Modul Notifikasi:} Menambahkan layanan notifikasi (email atau \textit{web notification}) untuk memberitahu operator atau supervisor secara proaktif ketika terjadi konflik jadwal.
+    \item \textbf{Pengembangan Modul \textit{Role-Based Access Control}:} Menyempurnakan manajemen hak akses sehingga Supervisor memiliki kewenangan yang berbeda (misal, hanya \textit{approval}) dibandingkan Operator.
+    \item \textbf{Integrasi dengan Sistem Eksternal:} Menjajaki kemungkinan integrasi simPLAN dengan sistem \textit{monitoring} kapal (AIS) atau sistem internal PT. PELNI lainnya untuk validasi data yang lebih akurat.
+    \item \textbf{Pengembangan Dasbor Analitik:} Menambahkan halaman dasbor yang berisi analisis dan \textit{Key Performance Indicator} (KPI) operasional kapal, seperti \textit{On-Time Performance} (OTP) yang divisualisasikan dalam bentuk grafik.
+\end{itemize}

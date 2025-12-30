@@ -1,0 +1,31 @@
+\chapter{PENUTUP}
+
+\section{Kesimpulan}
+Berdasarkan hasil pelaksanaan kerja praktik di Divisi Operasi Angkutan Penumpang PT. PELNI (Persero) serta proses analisis, perancangan, dan implementasi sistem \textit{simPLAN}, dapat ditarik kesimpulan sebagai berikut:
+
+\begin{enumerate}
+    \item Pelaksanaan kerja praktik berhasil mengidentifikasi permasalahan krusial dalam proses bisnis Divisi Operasi Angkutan Penumpang, yaitu proses verifikasi jadwal kapal yang masih manual (menggunakan \textit{spreadsheet}), yang berpotensi menimbulkan \textit{human error} dan membutuhkan waktu verifikasi yang signifikan.
+    
+    \item Sistem berbasis web \textit{simPLAN} telah berhasil dirancang dan diimplementasikan sebagai solusi atas permasalahan tersebut. Sistem ini memanfaatkan arsitektur berlapis (\textit{layered architecture}) dengan tumpukan teknologi modern (React.js, Laravel, Nginx, MariaDB, dan Docker) untuk menyediakan platform digital yang terpusat.
+    
+    \item Sistem \textit{simPLAN} yang dikembangkan telah berhasil memenuhi kebutuhan fungsional utama, khususnya dalam digitalisasi data \textit{voyage}, manajemen \textit{docking}, visualisasi jadwal dalam bentuk matriks waktu, dan implementasi fitur unggulan berupa deteksi konflik waktu sandar kapal otomatis.
+    
+    \item Berdasarkan hasil uji coba fungsional yang dilakukan bersama operator, sistem \textit{simPLAN} terbukti dapat membantu mempercepat proses identifikasi jadwal tumpang tindih secara akurat dan efisien, sehingga berkontribusi langsung pada efektivitas perencanaan operasional kapal di PT. PELNI (Persero).
+\end{enumerate}
+
+\section{Saran}
+Berdasarkan kesimpulan dari pelaksanaan kerja praktik dan keterbatasan teknis yang telah dibahas pada bab sebelumnya, berikut adalah beberapa saran yang dapat diberikan untuk instansi maupun untuk pengembangan sistem di masa mendatang:
+
+\begin{itemize}
+    \item \textbf{Bagi PT. PELNI (Persero):}
+    \begin{enumerate}
+        \item Disarankan agar sistem \textit{simPLAN} yang telah dibangun dapat dipertimbangkan untuk diadopsi dan diimplementasikan secara penuh di lingkungan kerja Divisi Operasi Angkutan Penumpang untuk menggantikan proses verifikasi manual yang ada saat ini.
+    \end{enumerate}
+
+    \item \textbf{Bagi Pengembangan Lanjutan:}
+    \begin{enumerate}
+        \item Disarankan untuk menyempurnakan sistem dengan menambahkan modul notifikasi proaktif (melalui email atau notifikasi \textit{web}) untuk memberitahu operator secara langsung ketika konflik terdeteksi saat penginputan data baru.
+        \item Disarankan untuk mengembangkan modul manajemen pengguna yang lebih komprehensif, termasuk implementasi \textit{Role-Based Access Control} (RBAC) yang lebih detail untuk membedakan hak akses antara Operator, Supervisor, dan pengguna \textit{read-only}.
+        \item Disarankan untuk menjajaki kemungkinan integrasi sistem \textit{simPLAN} dengan sistem internal PT. PELNI lainnya, seperti sistem \textit{monitoring} kapal (AIS) atau sistem keuangan, untuk memperkaya validasi data dan fungsionalitas sistem.
+    \end{enumerate}
+\end{itemize}
